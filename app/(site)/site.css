@@ -1698,3 +1698,47 @@ h1, h2, h3, h4, h5, h6 {
   .timeline::before { left: 10px; }
   .timeline-icon { left: 1px; width: 18px; height: 18px; font-size: 0.55rem; }
 }
+
+/* ---- Additions for the dynamic version ---- */
+section[id] { scroll-margin-top: 70px; }
+
+button.hamburger { background: none; border: 1px solid transparent; color: inherit; }
+
+.cert-card a.cert-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  margin-top: 0.75rem;
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--primary);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.project-thumb.no-image {
+  background: linear-gradient(135deg, rgba(255, 205, 66, 0.18), var(--bg-alt));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 2.5rem;
+  color: var(--primary);
+}
+
+.cert-icon i { color: var(--primary); }
+
+.empty-state {
+  text-align: center;
+  color: var(--text-muted);
+  padding: 2rem 0;
+}
+
+.contact-form .hp-field {
+  position: absolute;
+  left: -9999px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+
+.contact-form { position: relative; }
