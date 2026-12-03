@@ -162,6 +162,20 @@ export const seed: PortfolioData = {
       published: true,
       sort_order: 6,
     },
+    {
+      id: "project-8",
+      title: "LeafScan",
+      description:
+        "Offline Android app that diagnoses 38 plant diseases from a leaf photo with an on-device MobileNetV2 model (~94% validation accuracy), with farmer and admin roles in English, French and Arabic.",
+      image_url: "/assets/project/leafscan.jpg",
+      tag: "Mobile",
+      tech: ["Java", "TensorFlow Lite", "Room"],
+      github_url: "https://github.com/oussemagazzah/LeafScan",
+      live_url: null,
+      featured: false,
+      published: true,
+      sort_order: 7,
+    },
   ],
   experiences: [
     {
