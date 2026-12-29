@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Raleway:wght@300;400;500;600;700;800;900&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Silkscreen&family=Inter:wght@300;400;500;600;700;800;900&family=Raleway:wght@300;400;500;600;700;800;900&display=swap');
 
 :root {
   --primary: #ffcd42;
@@ -1742,3 +1742,110 @@ button.hamburger { background: none; border: 1px solid transparent; color: inher
 }
 
 .contact-form { position: relative; }
+
+/* ---- Pixel effects (components/site/pixel) ---- */
+body { position: relative; }
+
+#hero {
+  --stage: 175px; /* room for the pixel hero and his moves under the content */
+  padding-bottom: var(--stage);
+}
+
+.pixel-stage {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 1;
+  pointer-events: none;
+  image-rendering: pixelated;
+}
+
+.pixel-hud {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 0.6rem 2rem 0.9rem;
+}
+
+.pixel-moves {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.pixel-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  min-height: 32px;
+  padding: 0.3rem 0.65rem;
+  font-family: 'Silkscreen', monospace;
+  font-size: 0.68rem;
+  line-height: 1;
+  white-space: nowrap;
+  color: var(--text-color);
+  background: var(--bg-card);
+  border: 2px solid var(--border-color);
+  cursor: pointer;
+}
+
+.pixel-btn i { color: var(--primary-dark); }
+.pixel-btn:hover { border-color: var(--primary); }
+.pixel-btn:active { transform: translateY(2px); }
+.pixel-btn:focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; }
+.pixel-btn.is-casting { background: var(--primary); border-color: var(--primary); color: #111; }
+.pixel-btn.is-casting i { color: #111; }
+.pixel-toggle[aria-pressed="false"] { color: var(--text-muted); }
+
+.pixelfx-layer {
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+#pixelfx-fixed { position: fixed; z-index: 1002; }
+
+.pixelfx-layer canvas {
+  position: absolute;
+  max-width: none;
+  image-rendering: pixelated;
+}
+
+.pixelfx-fuse {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 1002;
+  width: 96px;
+  height: 64px;
+  pointer-events: none;
+  image-rendering: pixelated;
+}
+
+.pixelfx-on .section-header .divider { width: 0; }
+.pixelfx-on .section-header.is-cut .divider {
+  width: 60px;
+  transition: width 0.45s cubic-bezier(0.16, 1, 0.3, 1) 0.12s;
+}
+
+@media (max-width: 1000px) {
+  #hero { padding-top: 90px; }
+}
+
+@media (max-width: 768px) {
+  .pixel-hud { padding: 0.6rem 1.2rem 0.9rem; align-items: flex-end; }
+}
+
+@media (max-width: 600px) {
+  #hero { --stage: 200px; padding: 5rem 0 var(--stage); }
+}

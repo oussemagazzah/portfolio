@@ -11,6 +11,7 @@ export default function ContactForm({ fallbackEmail }: { fallbackEmail: string |
 
   useEffect(() => {
     if (state.status === "success") formRef.current?.reset();
+    if (state.status !== "idle") window.dispatchEvent(new CustomEvent("pixelfx:contact", { detail: state.status }));
   }, [state]);
 
   return (

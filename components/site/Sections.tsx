@@ -1,5 +1,6 @@
 import type { Certification, Experience, Profile, Project, SkillCategory } from "@/lib/types";
 import ContactForm from "./ContactForm";
+import PixelStage from "./pixel/PixelStage";
 
 function SectionHeader({ title, subtitle }: { title: string; subtitle?: string }) {
   return (
@@ -68,6 +69,7 @@ export function Hero({ profile }: { profile: Profile }) {
           )}
         </div>
       </div>
+      <PixelStage />
     </section>
   );
 }
@@ -354,6 +356,12 @@ export function Footer({ profile }: { profile: Profile }) {
           </div>
           <p>
             &copy; {new Date().getFullYear()} {profile.name}. All rights reserved.
+          </p>
+          <p>
+            Pixel effects by{" "}
+            <a href="/licenses/pixelfx.txt" target="_blank" rel="license">
+              pixelfx
+            </a>
           </p>
         </div>
       </div>

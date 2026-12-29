@@ -1,6 +1,7 @@
 import { getPublicCv } from "@/lib/cv-data";
 import { getPortfolio } from "@/lib/data";
 import Effects from "@/components/site/Effects";
+import PixelFx from "@/components/site/pixel/PixelFx";
 import Navbar from "@/components/site/Navbar";
 import {
   About,
@@ -40,6 +41,7 @@ export default async function Home() {
         <i className="fas fa-arrow-up"></i>
       </button>
       <Effects />
+      <PixelFx />
     </>
   );
 }
